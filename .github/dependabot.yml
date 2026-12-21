@@ -1,4 +1,5 @@
-# Mises à jour Dependabot, chaque lundi matin, regroupées pour limiter le nombre de PR :
+# Mises à jour Dependabot, une fois par mois (le quota mensuel de minutes GitHub Actions de l'organisation était à 90 %
+# le 21/12/2026, et les passages nuget de ce dépôt duraient de 25 à 45 minutes), regroupées pour limiter le nombre de PR :
 # une PR pour les mineures et correctifs, une pour les majeures, une pour les actions GitHub.
 # Les correctifs de sécurité (alertes) arrivent dès leur publication, regroupés eux aussi.
 # Chaque PR passe par « Contrôles de build » (dotnet build et dotnet test).
@@ -7,8 +8,7 @@ updates:
   - package-ecosystem: nuget
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "07:00"
       timezone: Europe/Paris
     open-pull-requests-limit: 5
@@ -30,8 +30,7 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "07:00"
       timezone: Europe/Paris
     open-pull-requests-limit: 3
